@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – Cats</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f8f1e4;
+            padding-top: 70px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #4a2c2a !important;
+        }
+        .navbar-brand, .nav-link {
+            color: #f8f1e4 !important;
+        }
+        .nav-link.active {
+            font-weight: bold;
+            color: #ffffff !important;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 0;
+            background: #f8f1e4;
+        }
+        .hero-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 6px solid #7b4f44;
+        }
+        .hero h1 {
+            color: #4a2c2a;
+            font-size: 42px;
+            font-weight: 700;
+        }
+        .hero p {
+            color: #7b4f44;
+            font-size: 16px;
+        }
+
+        /* STORY SECTION */
+        .story-img {
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+        .story-img:hover {
+            transform: scale(1.03);
+        }
+        h2 {
+            color: #4a2c2a;
+        }
+        .text-muted {
+            color: #7b4f44 !important;
+        }
+.intro-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff0e6;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+}
+.intro-text {
+    flex: 1 1 400px;
+    padding: 20px;
+}
+.intro-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #724b35;
+}
+.intro-text p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.intro-text .btn-custom {
+    background-color: #724b35;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.intro-text .btn-custom:hover {
+    background-color: #3d291d;
+}
+.intro-img {
+    flex: 1 1 300px;
+    padding: 20px;
+}
+.intro-img img {
+    width: 100%;
+    border-radius: 20px;
+}
+        /* FEATURES */
+        .feature-box {
+            background: #4a2c2a;
+            border: 1px solid #7b4f44;
+            padding: 30px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+        .feature-box i {
+            color: #c9a48c;
+        }
+        .feature-box:hover {
+            transform: translateY(-7px);
+            background-color: #5b3734;
+        }
+
+        /* FOOTER */
+
+
+        /* LOGIN/REGISTER BOX */
+        .loginbox {
+            max-width: 400px;
+            background-color: #f8f1e4;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: fixed; 
+            top:50%; 
+            left:50%;
+            transform: translate(-50%, -50%);
+            z-index:1050; 
+            display:none;
+        }
+        .loginbox h2 { 
+            color: #4a2c2a; 
+            text-align:center; 
+            margin-bottom:20px; 
+        }
+        .loginbox .form-control { 
+            border-radius: 10px; 
+        }
+        .loginbox .form-control:focus { 
+            border-color:#4a2c2a; 
+            box-shadow:0 0 0 0.25rem rgba(74,44,42,0.25);
+        }
+        .loginbox .fa-arrow-left { 
+            cursor:pointer; 
+            color:#4a2c2a; 
+            font-size:24px; 
+            margin-bottom:10px; 
+            display:block; 
+        }
+        .loginbox .fa-xmark { 
+            float:right; 
+            cursor:pointer; 
+            color:#4a2c2a; 
+            font-size:24px; 
+        }
+
+        /* Validation */
+        .is-valid { border-color: #28a745 !important; }
+        .is-invalid { border-color: #dc3545 !important; }
+
+        button { border-radius: 10px; }
+
+                footer {
+            background-color: #4a2c2a;
+            color: #f8f1e4;
+            padding: 40px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">Cats</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">PRODUCTS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">CATS GALLERY</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                    <li class="nav-item" id="nav-login"><a class="nav-link" href="#" onclick="showLoginBox()">SIGN IN</a></li>
+                    <li class="nav-item" id="nav-register"><a class="nav-link" href="#" onclick="showRegisterBox()">REGISTER</a></li>
+                    <li class="nav-item d-none" id="nav-welcome">
+                        <span class="nav-link">Welcome, <span id="nav-username"></span></span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="signOut()">Sign Out</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Login Box -->
+    <div id="loginbox" class="loginbox">
+        <i class="fa-solid fa-xmark" onclick="closeBoxes()"></i>
+        <h2>Sign In</h2>
+        <input type="email" id="logemail" class="form-control mb-3" placeholder="Email">
+        <input type="password" id="logpassword" class="form-control mb-3" placeholder="Password">
+        <div id="invalidmsg" class="alert alert-danger d-none">Invalid Email or Password</div>
+        <button class="btn w-100 mb-2" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signIn()">Sign In</button>
+        <p class="text-center">Don't have an account? <a href="#" onclick="showRegisterBox()">Register</a></p>
+    </div>
+
+    <!-- Register Box -->
+    <div id="registerbox" class="loginbox">
+        <i class="fa-solid fa-xmark" onclick="closeBoxes()"></i>
+        <i class="fa-solid fa-arrow-left" onclick="showLoginBox()"></i>
+        <h2>Sign Up</h2>
+        <input type="text" id="regname" class="form-control mb-3" placeholder="Name" oninput="validName()">
+        <input type="email" id="regemail" class="form-control mb-3" placeholder="Email" oninput="validEmail()">
+        <input type="password" id="regpassword" class="form-control mb-3" placeholder="Password" oninput="validPassword()">
+        <div id="invalidmsg-register" class="alert alert-danger d-none"></div>
+        <button class="btn w-100" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signUp()">Sign Up</button>
+    </div>
+
+    <!-- HERO SECTION -->
+     <section class="intro-section container">
+    <div class="intro-text">
+        <h1>About Us</h1>
+        <p>Caring for cats, rescuing lives, and building a loving community for our feline friends.</p>
+        <a href="#contact-form" class="btn-custom">Contact Now</a>
+    </div>
+    <div class="intro-img">
+        <img src="images/Image_fx (88).png" alt="Contact Cats">
+    </div>
+    </section>
+    <!-- STORY SECTION -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <img src="images/post-1.png" class="img-fluid shadow story-img" alt="Cats Image">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-3">Our Story</h2>
+                    <p class="text-muted">
+                        Our journey began with a simple goal: to provide a safe and caring environment
+                        for cats of all kinds. Whether rescued, adopted, or raised, each cat in our
+                        care receives love, attention, and a comfortable home.
+                    </p>
+                    <p class="text-muted">
+                        Over time, we expanded our services to include cat adoption, ethical breeding,
+                        owner education, and a growing gallery showcasing our adorable feline family.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="py-5 text-white">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5">What We Do</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-cat fa-2x mb-3"></i>
+                        <h5 class="fw-bold">Rescue & Care</h5>
+                        <p class="text-white-50">We rescue abandoned cats and give them a warm, safe home.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-heart fa-2x mb-3"></i>
+                        <h5 class="fw-bold">Adoption Support</h5>
+                        <p class="text-white-50">We guide families to adopt cats responsibly with expert support.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-paw fa-2x mb-3"></i>
+                        <h5 class="fw-bold">Healthy Breeding</h5>
+                        <p class="text-white-50">Ethical, healthy breeding with full veterinary care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="">
+        <p>© 2025 Cats. All Rights Reserved.</p>
+        <p>Contact: info@cats.com | +1 234 567 890</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show/hide login & register boxes
+        function showLoginBox(){ 
+            document.getElementById("loginbox").style.display="block"; 
+            document.getElementById("registerbox").style.display="none"; 
+            document.getElementById("overlay").style.display="block"; 
+        }
+        function showRegisterBox(){ 
+            document.getElementById("registerbox").style.display="block"; 
+            document.getElementById("loginbox").style.display="none"; 
+            document.getElementById("overlay").style.display="block"; 
+        }
+        function closeBoxes() {
+            document.getElementById("loginbox").style.display="none"; 
+            document.getElementById("registerbox").style.display="none"; 
+            document.getElementById("overlay").style.display="none"; 
+        }
+        document.getElementById("overlay").onclick = closeBoxes;
+
+        // Validation
+        function validName(){ 
+            let n=document.getElementById("regname"); 
+            const r=/^[A-Za-z ]{3,}$/; 
+            return r.test(n.value)?(n.classList.add("is-valid"),n.classList.remove("is-invalid"),true):(n.classList.add("is-invalid"),n.classList.remove("is-valid"),false);
+        }
+        function validEmail(){ 
+            let e=document.getElementById("regemail"); 
+            const r=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+            return r.test(e.value)?(e.classList.add("is-valid"),e.classList.remove("is-invalid"),true):(e.classList.add("is-invalid"),e.classList.remove("is-valid"),false);
+        }
+        function validPassword(){ 
+            let p=document.getElementById("regpassword"); 
+            return p.value.length>=6?(p.classList.add("is-valid"),p.classList.remove("is-invalid"),true):(p.classList.add("is-invalid"),p.classList.remove("is-valid"),false);
+        }
+
+        // LocalStorage users
+        let loginDetails = JSON.parse(localStorage.getItem("Users")) || [];
+        function Exist(email){ return loginDetails.some(u=>u.email.toLowerCase()===email.toLowerCase()); }
+
+        // SignUp
+        function signUp(){
+            let n=document.getElementById("regname").value.trim();
+            let e=document.getElementById("regemail").value.trim();
+            let p=document.getElementById("regpassword").value.trim();
+            if(!validName()||!validEmail()||!validPassword()){
+                document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+                document.getElementById("invalidmsg-register").textContent="Fill all fields correctly!"; 
+                return;
+            }
+            if(Exist(e)){
+                document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+                document.getElementById("invalidmsg-register").textContent="Email already exists!"; 
+                return;
+            }
+            loginDetails.push({name:n,email:e,password:p}); 
+            localStorage.setItem("Users",JSON.stringify(loginDetails));
+            showLoginBox(); 
+            document.getElementById("invalidmsg-register").classList.add("d-none"); 
+            document.getElementById("regname").value=""; 
+            document.getElementById("regemail").value=""; 
+            document.getElementById("regpassword").value="";
+        }
+
+        // SignIn
+        function signIn(){
+            let e=document.getElementById("logemail").value.trim();
+            let p=document.getElementById("logpassword").value.trim();
+            let user=loginDetails.find(u=>u.email.toLowerCase()===e.toLowerCase()&&u.password===p);
+            if(user){ 
+                localStorage.setItem("LoggedInUser", JSON.stringify(user));
+                updateNavbar(user.name); 
+                closeBoxes();
+                document.getElementById("invalidmsg").classList.add("d-none");
+            } else { 
+                document.getElementById("invalidmsg").classList.remove("d-none"); 
+            }
+        }
+
+        // Navbar update
+        function updateNavbar(name){
+            document.getElementById("nav-login").classList.add("d-none");
+            document.getElementById("nav-register").classList.add("d-none");
+            document.getElementById("nav-welcome").classList.remove("d-none");
+            document.getElementById("nav-username").textContent=name;
+        }
+
+        // SignOut
+        function signOut(){
+            localStorage.removeItem("LoggedInUser");
+            document.getElementById("nav-login").classList.remove("d-none");
+            document.getElementById("nav-register").classList.remove("d-none");
+            document.getElementById("nav-welcome").classList.add("d-none");
+        }
+
+        // Persist login across pages & highlight nav
+        document.addEventListener("DOMContentLoaded", () => {
+            const loggedUser = JSON.parse(localStorage.getItem("LoggedInUser"));
+            if(loggedUser){
+                updateNavbar(loggedUser.name);
+            }
+
+            const links = document.querySelectorAll(".nav-link");
+            const path = window.location.pathname.split("/").pop();
+            links.forEach(link => {
+                if(link.getAttribute("href") === path){
+                    link.classList.add("active");
+                } else {
+                    link.classList.remove("active");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

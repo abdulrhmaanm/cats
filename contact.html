@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – Cats</title>
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+    .nav-link {
+    color: #f8f1e4 !important; /* default beige */
+}
+
+.nav-link.active {
+    font-weight: bold;
+    color: #ffffff !important; /* white for active */
+}
+body {
+    background-color: #f8f1e4;
+    font-family: "Poppins", sans-serif;
+    color: #5c3a21;
+    padding-top: 80px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #4a2c2a !important;
+}
+.navbar-brand, .nav-link {
+    color: #f8f1e4 !important;
+}
+.nav-link.active {
+    font-weight: bold;
+}
+
+/* Intro Section */
+.intro-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff0e6;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+}
+.intro-text {
+    flex: 1 1 400px;
+    padding: 20px;
+}
+.intro-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #724b35;
+}
+.intro-text p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.intro-text .btn-custom {
+    background-color: #724b35;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.intro-text .btn-custom:hover {
+    background-color: #3d291d;
+}
+.intro-img {
+    flex: 1 1 300px;
+    padding: 20px;
+}
+.intro-img img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Contact Form */
+.contact-section {
+    background-color: #fff0e6;
+    padding: 40px 20px;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.contact-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #724b35;
+}
+.contact-section p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #5c3a21;
+}
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.contact-form label {
+    font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 100%;
+    resize: none;
+    font-family: inherit;
+}
+.contact-form button {
+    background-color: #724b35;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+            footer {
+            background-color: #4a2c2a;
+            color: #f8f1e4;
+            padding: 40px 0;
+            text-align: center;
+        }
+}
+.contact-form button:hover {
+    background-color: #3d291d;
+}
+
+@media(max-width:768px){
+    .intro-section { flex-direction: column; }
+}
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+        display: none;
+      }
+      .loginbox {
+        max-width: 400px;
+        background-color: #f8f1e4;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        position: fixed; top:50%; left:50%;
+        transform: translate(-50%, -50%);
+        z-index:1050; 
+        display:none;
+      }
+      .loginbox h2 { color: #4a2c2a; text-align:center; margin-bottom:20px; }
+      .loginbox .form-control { border-radius: 10px; }
+      .loginbox .form-control:focus { border-color:#4a2c2a; box-shadow:0 0 0 0.25rem rgba(74,44,42,0.25);}
+      .loginbox .close-btn { 
+        position: absolute; top:10px; right:15px; cursor:pointer; 
+        font-size:24px; color:#4a2c2a;
+      }
+      .fa-arrow-left { cursor:pointer; color:#4a2c2a; font-size:24px; margin-bottom:10px; display:block; }
+
+      /* Validation */
+      .is-valid { border-color: #28a745 !important; }
+      .is-invalid { border-color: #dc3545 !important; }
+              footer {
+            background-color: #4a2c2a;
+            color: #f8f1e4;
+            padding: 40px 0;
+            text-align: center;
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">Cats</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+<ul class="navbar-nav mb-2 mb-lg-0">
+    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">ABOUT</a></li>
+    <li class="nav-item"><a class="nav-link" href="products.html">PRODUCTS</a></li>
+    <li class="nav-item"><a class="nav-link" href="gallery.html">CATS GALLERY</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+    <li class="nav-item" id="nav-login"><a class="nav-link" href="#" onclick="showLoginBox()">SIGN IN</a></li>
+    <li class="nav-item" id="nav-register"><a class="nav-link" href="#" onclick="showRegisterBox()">REGISTER</a></li>
+                    <li class="nav-item d-none" id="nav-welcome">
+                        <span class="nav-link">Welcome, <span id="nav-username"></span></span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="signOut()">Sign Out</button>
+                    </li>
+</ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Overlay -->
+<div id="overlay" class="overlay"></div>
+
+<!-- Login Box -->
+<div id="loginbox" class="loginbox">
+    <span class="close-btn" onclick="closeBoxes()">&times;</span>
+    <h2>Sign In</h2>
+    <input type="email" id="logemail" class="form-control mb-3" placeholder="Email">
+    <input type="password" id="logpassword" class="form-control mb-3" placeholder="Password">
+    <div id="invalidmsg" class="alert alert-danger d-none">Invalid Email or Password</div>
+    <button class="btn w-100 mb-2" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signIn()">Sign In</button>
+    <p class="text-center">Don't have an account? <a href="#" onclick="showRegisterBox()">Register</a></p>
+</div>
+
+<!-- Register Box -->
+<div id="registerbox" class="loginbox">
+    <span class="close-btn" onclick="closeBoxes()">&times;</span>
+    <i class="fa-solid fa-arrow-left" onclick="showLoginBox()"></i>
+    <h2>Sign Up</h2>
+    <input type="text" id="regname" class="form-control mb-3" placeholder="Name" oninput="validName()">
+    <input type="email" id="regemail" class="form-control mb-3" placeholder="Email" oninput="validEmail()">
+    <input type="password" id="regpassword" class="form-control mb-3" placeholder="Password" oninput="validPassword()">
+    <div id="invalidmsg-register" class="alert alert-danger d-none"></div>
+    <button class="btn w-100" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signUp()">Sign Up</button>
+</div>
+
+<!-- Intro Section -->
+<section class="intro-section container">
+    <div class="intro-text">
+        <h1>Get in Touch with Us</h1>
+        <p>We would love to hear from you! Whether you have questions about our cats, products, or need advice, our team is here to help.</p>
+        <a href="#contact-form" class="btn-custom">Contact Now</a>
+    </div>
+    <div class="intro-img">
+        <img src="images/Image_fx (87).png" alt="Contact Cats">
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="contact-section" id="contact-form">
+    <h2>Contact Us</h2>
+    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+    <form class="contact-form">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Subject" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+    <footer>
+        <p>© 2025 Cats. All Rights Reserved.</p>
+        <p>Contact: info@cats.com | +1 234 567 890</p>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Overlay & box
+  function showLoginBox(){ 
+      document.getElementById("loginbox").style.display="block"; 
+      document.getElementById("registerbox").style.display="none"; 
+      document.getElementById("overlay").style.display="block"; 
+  }
+  function showRegisterBox(){ 
+      document.getElementById("registerbox").style.display="block"; 
+      document.getElementById("loginbox").style.display="none"; 
+      document.getElementById("overlay").style.display="block"; 
+  }
+  function closeBoxes(){
+      document.getElementById("loginbox").style.display="none"; 
+      document.getElementById("registerbox").style.display="none"; 
+      document.getElementById("overlay").style.display="none";
+  }
+  document.getElementById("overlay").onclick = closeBoxes;
+
+  // Validation
+  function validName(){ 
+      let n=document.getElementById("regname"); 
+      const r=/^[A-Za-z ]{3,}$/; 
+      return r.test(n.value)?(n.classList.add("is-valid"),n.classList.remove("is-invalid"),true):(n.classList.add("is-invalid"),n.classList.remove("is-valid"),false);
+  }
+  function validEmail(){ 
+      let e=document.getElementById("regemail"); 
+      const r=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+      return r.test(e.value)?(e.classList.add("is-valid"),e.classList.remove("is-invalid"),true):(e.classList.add("is-invalid"),e.classList.remove("is-valid"),false);
+  }
+  function validPassword(){ 
+      let p=document.getElementById("regpassword"); 
+      return p.value.length>=6?(p.classList.add("is-valid"),p.classList.remove("is-invalid"),true):(p.classList.add("is-invalid"),p.classList.remove("is-valid"),false);
+  }
+
+  // LocalStorage users
+  let loginDetails = JSON.parse(localStorage.getItem("Users")) || [];
+  function Exist(email){ return loginDetails.some(u=>u.email.toLowerCase()===email.toLowerCase()); }
+
+  // SignUp
+  function signUp(){
+      let n=document.getElementById("regname").value.trim();
+      let e=document.getElementById("regemail").value.trim();
+      let p=document.getElementById("regpassword").value.trim();
+      if(!validName()||!validEmail()||!validPassword()){
+          document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+          document.getElementById("invalidmsg-register").textContent="Fill all fields correctly!"; 
+          return;
+      }
+      if(Exist(e)){
+          document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+          document.getElementById("invalidmsg-register").textContent="Email already exists!"; 
+          return;
+      }
+      loginDetails.push({name:n,email:e,password:p}); 
+      localStorage.setItem("Users",JSON.stringify(loginDetails));
+      showLoginBox(); 
+      document.getElementById("invalidmsg-register").classList.add("d-none"); 
+      document.getElementById("regname").value=""; 
+      document.getElementById("regemail").value=""; 
+      document.getElementById("regpassword").value="";
+  }
+
+  // SignIn
+  function signIn(){
+      let e=document.getElementById("logemail").value.trim();
+      let p=document.getElementById("logpassword").value.trim();
+      let user=loginDetails.find(u=>u.email.toLowerCase()===e.toLowerCase()&&u.password===p);
+      if(user){ 
+          updateNavbar(user.name); 
+          closeBoxes();
+          localStorage.setItem("LoggedInUser", user.name);
+      } else { 
+          document.getElementById("invalidmsg").classList.remove("d-none"); 
+      }
+  }
+
+  // Navbar update
+function updateNavbar(name){
+    document.getElementById("nav-login").classList.add("d-none");
+    document.getElementById("nav-register").classList.add("d-none");
+    document.getElementById("nav-welcome").classList.remove("d-none");
+    // Make sure we pass just the name string
+    document.getElementById("nav-username").textContent = name;
+}
+  // SignOut
+  function signOut(){
+      document.getElementById("nav-login").classList.remove("d-none");
+      document.getElementById("nav-register").classList.remove("d-none");
+      document.getElementById("nav-welcome").classList.add("d-none");
+      localStorage.removeItem("LoggedInUser");
+  }
+
+  // Persist login on page load
+  document.addEventListener("DOMContentLoaded", () => {
+       const loggedUser = JSON.parse(localStorage.getItem("LoggedInUser"));
+    if(loggedUser){
+        updateNavbar(loggedUser.name); // <-- pass only the name
+    }
+
+      const links = document.querySelectorAll(".nav-link");
+      const path = window.location.pathname.split("/").pop();
+      links.forEach(link => {
+          if(link.getAttribute("href") === path){
+              link.classList.add("active");
+          } else {
+              link.classList.remove("active");
+          }
+      });
+  });
+</script></body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cats – Gallery</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<!-- Custom CSS -->
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f8f1e4; /* beige background */
+        margin: 0;
+        padding-top: 80px; /* spacing for fixed navbar */
+    }
+
+    .nav-link {
+    color: #f8f1e4 !important; /* default beige */
+}
+
+.nav-link.active {
+    font-weight: bold;
+    color: #ffffff !important; /* white for active */
+}
+    /* NAVBAR */
+    .navbar {
+        background-color: #4a2c2a !important; /* dark brown */
+    }
+    .navbar-brand, .nav-link {
+        color: #f8f1e4 !important;
+    }
+    .nav-link.active {
+        font-weight: bold;
+        color: #ffffff !important;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #724b35;
+        font-weight: 700;
+    }
+
+    /* CARDS */
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 0 20px 40px 20px;
+    }
+
+    .card {
+        width: 280px;
+        background: #f6e8d6; /* beige card */
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: 0.3s;
+        position: relative;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .image-box {
+        position: relative;
+        height: 280px;
+        width: 100%;
+        overflow: hidden;
+    }
+    .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+    .image-box img:hover {
+        transform: scale(1.1);
+    }
+
+    .badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: #724b35;
+        color: #f8f1e4;
+        padding: 5px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .heart {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-size: 22px;
+        color: #f9dbb4;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.3s;
+    }
+    .heart:hover {
+        transform: scale(1.2);
+    }
+
+    .info {
+        padding: 15px;
+    }
+
+    .gender {
+        color: #777;
+        font-size: 14px;
+        text-transform: capitalize;
+    }
+
+    .title {
+        margin: 5px 0 8px;
+        font-size: 18px;
+        color: #724b35;
+        font-weight: 600;
+    }
+
+    .details {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 12px;
+    }
+
+    .adopt-btn {
+        width: 100%;
+        padding: 10px 0;
+        background: #724b35;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .adopt-btn:hover {
+        background: #3d291d;
+        color: #fff;
+    }
+            footer {
+            background-color: #4a2c2a;
+            color: #f8f1e4;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .cards-container {
+            gap: 15px;
+        }
+    }
+    @media (max-width: 576px) {
+        .card {
+            width: 100%;
+        }
+    }
+                    .loginbox {
+            max-width: 400px;
+            background-color: #f8f1e4;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: fixed; top:50%; left:50%;
+            transform: translate(-50%, -50%);
+            z-index:1050; display:none;
+        }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+        display: none;
+      }
+      .loginbox {
+        max-width: 400px;
+        background-color: #f8f1e4;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        position: fixed; top:50%; left:50%;
+        transform: translate(-50%, -50%);
+        z-index:1050; 
+        display:none;
+      }
+      .loginbox h2 { color: #4a2c2a; text-align:center; margin-bottom:20px; }
+      .loginbox .form-control { border-radius: 10px; }
+      .loginbox .form-control:focus { border-color:#4a2c2a; box-shadow:0 0 0 0.25rem rgba(74,44,42,0.25);}
+      .loginbox .close-btn { 
+        position: absolute; top:10px; right:15px; cursor:pointer; 
+        font-size:24px; color:#4a2c2a;
+      }
+      .fa-arrow-left { cursor:pointer; color:#4a2c2a; font-size:24px; margin-bottom:10px; display:block; }
+
+      /* Validation */
+      .is-valid { border-color: #28a745 !important; }
+      .is-invalid { border-color: #dc3545 !important; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">Cats</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+<ul class="navbar-nav mb-2 mb-lg-0">
+    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">ABOUT</a></li>
+    <li class="nav-item"><a class="nav-link" href="products.html">PRODUCTS</a></li>
+    <li class="nav-item"><a class="nav-link" href="gallery.html">CATS GALLERY</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+    <li class="nav-item" id="nav-login"><a class="nav-link" href="#" onclick="showLoginBox()">SIGN IN</a></li>
+    <li class="nav-item" id="nav-register"><a class="nav-link" href="#" onclick="showRegisterBox()">REGISTER</a></li>
+                    <li class="nav-item d-none" id="nav-welcome">
+                        <span class="nav-link">Welcome, <span id="nav-username"></span></span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="signOut()">Sign Out</button>
+                    </li>
+</ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Overlay -->
+<div id="overlay" class="overlay"></div>
+
+<!-- Login Box -->
+<div id="loginbox" class="loginbox">
+    <span class="close-btn" onclick="closeBoxes()">&times;</span>
+    <h2>Sign In</h2>
+    <input type="email" id="logemail" class="form-control mb-3" placeholder="Email">
+    <input type="password" id="logpassword" class="form-control mb-3" placeholder="Password">
+    <div id="invalidmsg" class="alert alert-danger d-none">Invalid Email or Password</div>
+    <button class="btn w-100 mb-2" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signIn()">Sign In</button>
+    <p class="text-center">Don't have an account? <a href="#" onclick="showRegisterBox()">Register</a></p>
+</div>
+
+<!-- Register Box -->
+<div id="registerbox" class="loginbox">
+    <span class="close-btn" onclick="closeBoxes()">&times;</span>
+    <i class="fa-solid fa-arrow-left" onclick="showLoginBox()"></i>
+    <h2>Sign Up</h2>
+    <input type="text" id="regname" class="form-control mb-3" placeholder="Name" oninput="validName()">
+    <input type="email" id="regemail" class="form-control mb-3" placeholder="Email" oninput="validEmail()">
+    <input type="password" id="regpassword" class="form-control mb-3" placeholder="Password" oninput="validPassword()">
+    <div id="invalidmsg-register" class="alert alert-danger d-none"></div>
+    <button class="btn w-100" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signUp()">Sign Up</button>
+</div>
+
+<h2 class="mt-5">Cats Gallery</h2>
+
+<div class="cards-container">
+    <!-- All Cat Cards -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/MDGrqSGc/image.jpg" alt="Orange Cat">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Male</p>
+            <h3 class="title">Orange Cat with Glasses</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>558 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/m5M506zT/image.jpg" alt="Serab">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Serab</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>1332 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/gZFwKrsP/image.jpg" alt="Kiwi">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Kiwi</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>908 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/hFzxzYDG/image.jpg" alt="Vini">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Vini</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>678 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/GfW3481W/image.jpg" alt="Neuro">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Farida</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>895 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/hFKMMCTs/image.jpg" alt="Abo Saree3">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Male</p>
+            <h3 class="title">Abo Saree3</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>654 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/NdKfJHGv/image.jpg" alt="Yoki">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Yoki</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>468 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/ycKdWhzz/image.jpg" alt="Losi">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Losi</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>583 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/M58RknQw/oozy.jpg" alt="Oozy">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Oozy</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>953 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/mF4QkGh9/sknkl.jpg" alt="Shnkl">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Male</p>
+            <h3 class="title">Shnkl</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>1217 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/BHvy8NZF/kramela.jpg" alt="Kramela">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Kramela</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>363 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/WWRXFk4L/bondoka.jpg" alt="Bondoka">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Bondoka</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>342 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/FqsdXFrh/image.jpg" alt="Bsbosa">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Bsbosa</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>542 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/5WR8KJ0t/lona.jpg" alt="Lona">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Female</p>
+            <h3 class="title">Lona</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>823 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/pBtry2sW/green.jpg" alt="Green">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Male</p>
+            <h3 class="title">Green</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>99999 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://i.ibb.co/DNV89qx/black.jpg" alt="Black">
+            <span class="badge">Available</span>
+            <span class="heart">♥</span>
+        </div>
+        <div class="info">
+            <p class="gender">Male</p>
+            <h3 class="title">Black</h3>
+            <div class="details">
+                <span>Egypt</span>
+                <span>974 views</span>
+            </div>
+            <button class="adopt-btn">Adopt</button>
+        </div>
+    </div>
+    
+</div>
+    <footer>
+        <p>© 2025 Cats. All Rights Reserved.</p>
+        <p>Contact: info@cats.com | +1 234 567 890</p>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Overlay & box
+  function showLoginBox(){ 
+      document.getElementById("loginbox").style.display="block"; 
+      document.getElementById("registerbox").style.display="none"; 
+      document.getElementById("overlay").style.display="block"; 
+  }
+  function showRegisterBox(){ 
+      document.getElementById("registerbox").style.display="block"; 
+      document.getElementById("loginbox").style.display="none"; 
+      document.getElementById("overlay").style.display="block"; 
+  }
+  function closeBoxes(){
+      document.getElementById("loginbox").style.display="none"; 
+      document.getElementById("registerbox").style.display="none"; 
+      document.getElementById("overlay").style.display="none";
+  }
+  document.getElementById("overlay").onclick = closeBoxes;
+
+  // Validation
+  function validName(){ 
+      let n=document.getElementById("regname"); 
+      const r=/^[A-Za-z ]{3,}$/; 
+      return r.test(n.value)?(n.classList.add("is-valid"),n.classList.remove("is-invalid"),true):(n.classList.add("is-invalid"),n.classList.remove("is-valid"),false);
+  }
+  function validEmail(){ 
+      let e=document.getElementById("regemail"); 
+      const r=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+      return r.test(e.value)?(e.classList.add("is-valid"),e.classList.remove("is-invalid"),true):(e.classList.add("is-invalid"),e.classList.remove("is-valid"),false);
+  }
+  function validPassword(){ 
+      let p=document.getElementById("regpassword"); 
+      return p.value.length>=6?(p.classList.add("is-valid"),p.classList.remove("is-invalid"),true):(p.classList.add("is-invalid"),p.classList.remove("is-valid"),false);
+  }
+
+  // LocalStorage users
+  let loginDetails = JSON.parse(localStorage.getItem("Users")) || [];
+  function Exist(email){ return loginDetails.some(u=>u.email.toLowerCase()===email.toLowerCase()); }
+
+  // SignUp
+  function signUp(){
+      let n=document.getElementById("regname").value.trim();
+      let e=document.getElementById("regemail").value.trim();
+      let p=document.getElementById("regpassword").value.trim();
+      if(!validName()||!validEmail()||!validPassword()){
+          document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+          document.getElementById("invalidmsg-register").textContent="Fill all fields correctly!"; 
+          return;
+      }
+      if(Exist(e)){
+          document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+          document.getElementById("invalidmsg-register").textContent="Email already exists!"; 
+          return;
+      }
+      loginDetails.push({name:n,email:e,password:p}); 
+      localStorage.setItem("Users",JSON.stringify(loginDetails));
+      showLoginBox(); 
+      document.getElementById("invalidmsg-register").classList.add("d-none"); 
+      document.getElementById("regname").value=""; 
+      document.getElementById("regemail").value=""; 
+      document.getElementById("regpassword").value="";
+  }
+
+  // SignIn
+  function signIn(){
+      let e=document.getElementById("logemail").value.trim();
+      let p=document.getElementById("logpassword").value.trim();
+      let user=loginDetails.find(u=>u.email.toLowerCase()===e.toLowerCase()&&u.password===p);
+      if(user){ 
+          updateNavbar(user.name); 
+          closeBoxes();
+          localStorage.setItem("LoggedInUser", user.name);
+      } else { 
+          document.getElementById("invalidmsg").classList.remove("d-none"); 
+      }
+  }
+
+  // Navbar update
+function updateNavbar(name){
+    document.getElementById("nav-login").classList.add("d-none");
+    document.getElementById("nav-register").classList.add("d-none");
+    document.getElementById("nav-welcome").classList.remove("d-none");
+    // Make sure we pass just the name string
+    document.getElementById("nav-username").textContent = name;
+}
+  // SignOut
+  function signOut(){
+      document.getElementById("nav-login").classList.remove("d-none");
+      document.getElementById("nav-register").classList.remove("d-none");
+      document.getElementById("nav-welcome").classList.add("d-none");
+      localStorage.removeItem("LoggedInUser");
+  }
+
+  // Persist login on page load
+  document.addEventListener("DOMContentLoaded", () => {
+       const loggedUser = JSON.parse(localStorage.getItem("LoggedInUser"));
+    if(loggedUser){
+        updateNavbar(loggedUser.name); // <-- pass only the name
+    }
+
+      const links = document.querySelectorAll(".nav-link");
+      const path = window.location.pathname.split("/").pop();
+      links.forEach(link => {
+          if(link.getAttribute("href") === path){
+              link.classList.add("active");
+          } else {
+              link.classList.remove("active");
+          }
+      });
+  });
+</script></body>
+</html>

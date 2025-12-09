@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Products</title>
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+body {
+    background-color: #f8f1e4;
+    font-family: "Poppins", sans-serif;
+    color: #5c3a21;
+    padding-top: 80px;
+}
+.nav-link {
+    color: #f8f1e4 !important; /* default beige */
+}
+
+.nav-link.active {
+    font-weight: bold;
+    color: #ffffff !important; /* white for active */
+}
+
+/* Navbar */
+.navbar {
+    background-color: #4a2c2a !important;
+}
+.navbar-brand, .nav-link {
+    color: #f8f1e4 !important;
+}
+.nav-link.active {
+    font-weight: bold;
+}
+
+/* Introduction Section */
+.intro-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff0e6;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+}
+.intro-text {
+    flex: 1 1 400px;
+    padding: 20px;
+}
+.intro-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #724b35;
+}
+.intro-text p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.intro-text .btn-custom {
+    background-color: #724b35;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.intro-text .btn-custom:hover {
+    background-color: #3d291d;
+}
+.intro-img {
+    flex: 1 1 300px;
+    padding: 20px;
+}
+.intro-img img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Section Titles */
+section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #724b35;
+}
+.section-intro {
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 30px;
+    color: #5c3a21;
+}
+
+/* Cards layout */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.card {
+    width: 220px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #f6e8d6;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+.image-box {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    overflow: hidden;
+}
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+.image-box img:hover {
+    transform: scale(1.1);
+}
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #724b35;
+    color: #f8f1e4;
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+.heart {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 20px;
+    color: #f9dbb4;
+    cursor: pointer;
+}
+.info {
+    padding: 15px;
+}
+.title {
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #724b35;
+    min-height: 40px;
+}
+.price {
+    font-size: 14px;
+    color: #5c3a21;
+    margin-bottom: 12px;
+}
+.buy-btn {
+    width: 100%;
+    padding: 10px 0;
+    background: #724b35;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+.buy-btn:hover {
+    background: #3d291d;
+}
+        footer {
+            background-color: #4a2c2a;
+            color: #f8f1e4;
+            padding: 40px 0;
+            text-align: center;
+        }
+@media(max-width:768px){
+    .card { width: 45%; }
+    .intro-section { flex-direction: column; }
+}
+
+@media(max-width:500px){
+    .card { width: 100%; }
+}
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+        display: none;
+      }
+      .loginbox {
+        max-width: 400px;
+        background-color: #f8f1e4;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        position: fixed; top:50%; left:50%;
+        transform: translate(-50%, -50%);
+        z-index:1050; 
+        display:none;
+      }
+      .loginbox h2 { color: #4a2c2a; text-align:center; margin-bottom:20px; }
+      .loginbox .form-control { border-radius: 10px; }
+      .loginbox .form-control:focus { border-color:#4a2c2a; box-shadow:0 0 0 0.25rem rgba(74,44,42,0.25);}
+      .loginbox .close-btn { 
+        position: absolute; top:10px; right:15px; cursor:pointer; 
+        font-size:24px; color:#4a2c2a;
+      }
+      .fa-arrow-left { cursor:pointer; color:#4a2c2a; font-size:24px; margin-bottom:10px; display:block; }
+
+      /* Validation */
+      .is-valid { border-color: #28a745 !important; }
+      .is-invalid { border-color: #dc3545 !important; }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">Cats</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+<ul class="navbar-nav mb-2 mb-lg-0">
+    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">ABOUT</a></li>
+    <li class="nav-item"><a class="nav-link" href="products.html">PRODUCTS</a></li>
+    <li class="nav-item"><a class="nav-link" href="gallery.html">CATS GALLERY</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+    <li class="nav-item" id="nav-login"><a class="nav-link" href="#" onclick="showLoginBox()">SIGN IN</a></li>
+    <li class="nav-item" id="nav-register"><a class="nav-link" href="#" onclick="showRegisterBox()">REGISTER</a></li>
+                    <li class="nav-item d-none" id="nav-welcome">
+                        <span class="nav-link">Welcome, <span id="nav-username"></span></span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="signOut()">Sign Out</button>
+                    </li>
+</ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Overlay -->
+<div id="overlay" class="overlay"></div>
+
+<!-- Login Box -->
+<div id="loginbox" class="loginbox">
+    <span class="close-btn" onclick="closeBoxes()">&times;</span>
+    <h2>Sign In</h2>
+    <input type="email" id="logemail" class="form-control mb-3" placeholder="Email">
+    <input type="password" id="logpassword" class="form-control mb-3" placeholder="Password">
+    <div id="invalidmsg" class="alert alert-danger d-none">Invalid Email or Password</div>
+    <button class="btn w-100 mb-2" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signIn()">Sign In</button>
+    <p class="text-center">Don't have an account? <a href="#" onclick="showRegisterBox()">Register</a></p>
+</div>
+
+<!-- Register Box -->
+<div id="registerbox" class="loginbox">
+    <span class="close-btn" onclick="closeBoxes()">&times;</span>
+    <i class="fa-solid fa-arrow-left" onclick="showLoginBox()"></i>
+    <h2>Sign Up</h2>
+    <input type="text" id="regname" class="form-control mb-3" placeholder="Name" oninput="validName()">
+    <input type="email" id="regemail" class="form-control mb-3" placeholder="Email" oninput="validEmail()">
+    <input type="password" id="regpassword" class="form-control mb-3" placeholder="Password" oninput="validPassword()">
+    <div id="invalidmsg-register" class="alert alert-danger d-none"></div>
+    <button class="btn w-100" style="background-color:#4a2c2a; color:#f8f1e4;" onclick="signUp()">Sign Up</button>
+</div>
+
+<!-- Introduction Section -->
+<section class="intro-section container">
+    <div class="intro-text">
+        <h1>Everything Your Cat Needs</h1>
+        <p>From nutritious food and grooming essentials to fun toys and stylish accessories, we have everything to keep your feline happy and healthy.</p>
+        <a href="#products" class="btn-custom">Shop Now</a>
+    </div>
+    <div class="intro-img">
+        <img src="images/Image_fx (86).png" alt="Cats Products">
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section id="products">
+    <h2>Featured Products</h2>
+    <p class="section-intro">Top picks for your cat’s happiness and health.</p>
+    <div class="cards-container">
+        <div class="card">
+            <div class="image-box">
+                <img src="images/photo_2025-12-08_23-46-25.jpg" alt="Viva La Kitty">
+                <span class="badge">New</span>
+                <span class="heart">♥</span>
+            </div>
+            <div class="info">
+                <h3 class="title">Viva La Kitty</h3>
+                <p class="price">$5.99</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="image-box">
+                <img src="images/photo_2025-12-08_23-34-33.jpg" alt="Multi-Layer Toy">
+                <span class="badge">Hot</span>
+                <span class="heart">♥</span>
+            </div>
+            <div class="info">
+                <h3 class="title">Multi-Layer Toy</h3>
+                <p class="price">$5.99</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="image-box">
+                <img src="images/photo_2025-12-08_23-57-49.jpg" alt="Hair Remover Brush">
+                <span class="badge">Hot</span>
+                <span class="heart">♥</span>
+            </div>
+            <div class="info">
+                <h3 class="title">Hair Remover Brush</h3>
+                <p class="price">$8.50</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers Section -->
+<section>
+    <h2>Best Sellers</h2>
+    <p class="section-intro">Most popular items loved by cat owners.</p>
+    <div class="cards-container">
+        <div class="card">
+            <div class="image-box">
+                <img src="images/photo_2025-12-08_23-52-41.jpg" alt="Shampoo 1">
+                <span class="badge">Sale</span>
+                <span class="heart">♥</span>
+            </div>
+            <div class="info">
+                <h3 class="title">Shampoo 1</h3>
+                <p class="price">$6.50</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="image-box">
+                <img src="images/photo_2025-12-08_23-54-13.jpg" alt="Shampoo 2">
+                <span class="badge">New</span>
+                <span class="heart">♥</span>
+            </div>
+            <div class="info">
+                <h3 class="title">Shampoo 2</h3>
+                <p class="price">$6.75</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="image-box">
+                <img src="images/photo_2025-12-08_23-59-56.jpg" alt="PAOPO Cat Tunnel">
+                <span class="badge">Hot</span>
+                <span class="heart">♥</span>
+            </div>
+            <div class="info">
+                <h3 class="title">PAOPO Cat Tunnel</h3>
+                <p class="price">$7.50</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+</section>
+    <footer>
+        <p>© 2025 Cats. All Rights Reserved.</p>
+        <p>Contact: info@cats.com | +1 234 567 890</p>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Overlay & box
+  function showLoginBox(){ 
+      document.getElementById("loginbox").style.display="block"; 
+      document.getElementById("registerbox").style.display="none"; 
+      document.getElementById("overlay").style.display="block"; 
+  }
+  function showRegisterBox(){ 
+      document.getElementById("registerbox").style.display="block"; 
+      document.getElementById("loginbox").style.display="none"; 
+      document.getElementById("overlay").style.display="block"; 
+  }
+  function closeBoxes(){
+      document.getElementById("loginbox").style.display="none"; 
+      document.getElementById("registerbox").style.display="none"; 
+      document.getElementById("overlay").style.display="none";
+  }
+  document.getElementById("overlay").onclick = closeBoxes;
+
+  // Validation
+  function validName(){ 
+      let n=document.getElementById("regname"); 
+      const r=/^[A-Za-z ]{3,}$/; 
+      return r.test(n.value)?(n.classList.add("is-valid"),n.classList.remove("is-invalid"),true):(n.classList.add("is-invalid"),n.classList.remove("is-valid"),false);
+  }
+  function validEmail(){ 
+      let e=document.getElementById("regemail"); 
+      const r=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+      return r.test(e.value)?(e.classList.add("is-valid"),e.classList.remove("is-invalid"),true):(e.classList.add("is-invalid"),e.classList.remove("is-valid"),false);
+  }
+  function validPassword(){ 
+      let p=document.getElementById("regpassword"); 
+      return p.value.length>=6?(p.classList.add("is-valid"),p.classList.remove("is-invalid"),true):(p.classList.add("is-invalid"),p.classList.remove("is-valid"),false);
+  }
+
+  // LocalStorage users
+  let loginDetails = JSON.parse(localStorage.getItem("Users")) || [];
+  function Exist(email){ return loginDetails.some(u=>u.email.toLowerCase()===email.toLowerCase()); }
+
+  // SignUp
+  function signUp(){
+      let n=document.getElementById("regname").value.trim();
+      let e=document.getElementById("regemail").value.trim();
+      let p=document.getElementById("regpassword").value.trim();
+      if(!validName()||!validEmail()||!validPassword()){
+          document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+          document.getElementById("invalidmsg-register").textContent="Fill all fields correctly!"; 
+          return;
+      }
+      if(Exist(e)){
+          document.getElementById("invalidmsg-register").classList.remove("d-none"); 
+          document.getElementById("invalidmsg-register").textContent="Email already exists!"; 
+          return;
+      }
+      loginDetails.push({name:n,email:e,password:p}); 
+      localStorage.setItem("Users",JSON.stringify(loginDetails));
+      showLoginBox(); 
+      document.getElementById("invalidmsg-register").classList.add("d-none"); 
+      document.getElementById("regname").value=""; 
+      document.getElementById("regemail").value=""; 
+      document.getElementById("regpassword").value="";
+  }
+
+  // SignIn
+  function signIn(){
+      let e=document.getElementById("logemail").value.trim();
+      let p=document.getElementById("logpassword").value.trim();
+      let user=loginDetails.find(u=>u.email.toLowerCase()===e.toLowerCase()&&u.password===p);
+      if(user){ 
+          updateNavbar(user.name); 
+          closeBoxes();
+          localStorage.setItem("LoggedInUser", user.name);
+      } else { 
+          document.getElementById("invalidmsg").classList.remove("d-none"); 
+      }
+  }
+
+  // Navbar update
+function updateNavbar(name){
+    document.getElementById("nav-login").classList.add("d-none");
+    document.getElementById("nav-register").classList.add("d-none");
+    document.getElementById("nav-welcome").classList.remove("d-none");
+    // Make sure we pass just the name string
+    document.getElementById("nav-username").textContent = name;
+}
+  // SignOut
+  function signOut(){
+      document.getElementById("nav-login").classList.remove("d-none");
+      document.getElementById("nav-register").classList.remove("d-none");
+      document.getElementById("nav-welcome").classList.add("d-none");
+      localStorage.removeItem("LoggedInUser");
+  }
+
+  // Persist login on page load
+  document.addEventListener("DOMContentLoaded", () => {
+       const loggedUser = JSON.parse(localStorage.getItem("LoggedInUser"));
+    if(loggedUser){
+        updateNavbar(loggedUser.name); // <-- pass only the name
+    }
+
+      const links = document.querySelectorAll(".nav-link");
+      const path = window.location.pathname.split("/").pop();
+      links.forEach(link => {
+          if(link.getAttribute("href") === path){
+              link.classList.add("active");
+          } else {
+              link.classList.remove("active");
+          }
+      });
+  });
+</script>
+</html>
